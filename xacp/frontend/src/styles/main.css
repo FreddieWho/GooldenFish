@@ -1,0 +1,147 @@
+:root {
+  --xacp-bg: #f5f7fa;
+  --xacp-panel: #ffffff;
+  --xacp-border: #e4e7ed;
+  --xacp-text: #303133;
+  --xacp-text-muted: #909399;
+  --xacp-brand: #2f5cff;
+  --xacp-danger: #f56c6c;
+  --xacp-warning: #e6a23c;
+  --xacp-success: #67c23a;
+  --xacp-radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--xacp-bg);
+  color: var(--xacp-text);
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+.page {
+  padding: 18px 22px 32px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.page-header .subtitle {
+  margin: 0;
+  color: var(--xacp-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.panel {
+  background: var(--xacp-panel);
+  border: 1px solid var(--xacp-border);
+  border-radius: var(--xacp-radius);
+  padding: 16px;
+}
+
+.panel + .panel {
+  margin-top: 14px;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.muted {
+  color: var(--xacp-text-muted);
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  font-size: 12px;
+}
+
+.json-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  max-height: 340px;
+  overflow: auto;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 0;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  row-gap: 8px;
+  column-gap: 12px;
+  font-size: 13px;
+}
+
+.kv dt {
+  color: var(--xacp-text-muted);
+}
+
+.kv dd {
+  margin: 0;
+  word-break: break-all;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.split {
+  display: grid;
+  gap: 14px;
+}
+
+.empty {
+  padding: 28px;
+  text-align: center;
+  color: var(--xacp-text-muted);
+}
+
+.danger-zone {
+  border-color: #fbc4c4;
+  background: #fef0f0;
+}

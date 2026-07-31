@@ -1,0 +1,110 @@
+# XACP Docker Compose - base services (spec §8.2)
+# Only xacp-web and xacp-api are exposed to the host; postgres/redis/adapters stay internal.
+
+services:
+  xacp-postgres:
+    image: postgres:16-alpine
+    container_name: xacp-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-xacp}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-xacp_password}
+      POSTGRES_DB: ${POSTGRES_DB:-xacp}
+    volumes:
+      - xacp_pgdata:/var/lib/postgresql/data
+    networks:
+      - xacp-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-xacp} -d ${POSTGRES_DB:-xacp}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  xacp-redis:
+    image: redis:7-alpine
+    container_name: xacp-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - xacp_redis:/data
+    networks:
+      - xacp-internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  xacp-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: xacp-api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-xacp}:${POSTGRES_PASSWORD:-xacp_password}@xacp-postgres:5432/${POSTGRES_DB:-xacp}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-xacp}:${POSTGRES_PASSWORD:-xacp_password}@xacp-postgres:5432/${POSTGRES_DB:-xacp}
+      REDIS_URL: redis://xacp-redis:6379/0
+    depends_on:
+      xacp-postgres:
+        condition: service_healthy
+      xacp-redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    networks:
+      - xacp-internal
+    restart: unless-stopped
+
+  xacp-web:
+    image: node:22-alpine
+    container_name: xacp-web
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0 --port 5173"]
+    ports:
+      - "5173:5173"
+    networks:
+      - xacp-internal
+    restart: unless-stopped
+
+  # Adapter stubs (spec §7.3). Real implementations replace the command.
+  adapter-goofish:
+    image: alpine:3.20
+    container_name: xacp-adapter-goofish
+    command: ["sleep", "infinity"]
+    environment:
+      ADAPTER_TYPE: goofish
+    networks:
+      - xacp-internal
+    restart: unless-stopped
+
+  adapter-xianyuapis:
+    image: alpine:3.20
+    container_name: xacp-adapter-xianyuapis
+    command: ["sleep", "infinity"]
+    environment:
+      ADAPTER_TYPE: xianyuapis
+    networks:
+      - xacp-internal
+    restart: unless-stopped
+
+  adapter-browser:
+    image: alpine:3.20
+    container_name: xacp-adapter-browser
+    command: ["sleep", "infinity"]
+    environment:
+      ADAPTER_TYPE: browser
+    networks:
+      - xacp-internal
+    restart: unless-stopped
+
+networks:
+  xacp-internal:
+    driver: bridge
+
+volumes:
+  xacp_pgdata:
+  xacp_redis:

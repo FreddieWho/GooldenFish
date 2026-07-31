@@ -1,0 +1,45 @@
+# ===== Secrets / sensitive data =====
+cookies.json
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+id_rsa
+id_rsa.pub
+
+# ===== Local workspace memory (contains personal info) =====
+.workbuddy/
+
+# ===== Local dev artifacts (regenerable) =====
+xacp/backend/dev.db
+xacp/backend/=0.20.0
+
+# ===== Dependencies =====
+node_modules/
+**/node_modules/
+
+# ===== Build output =====
+dist/
+build/
+out/
+.xacp-build/
+
+# ===== Source maps (regenerable) =====
+*.map
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ===== OS / editor =====
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
